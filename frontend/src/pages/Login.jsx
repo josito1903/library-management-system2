@@ -284,8 +284,10 @@ const Login = () => {
 
           {/* Forgot password row */}
           <div style={styles.forgotRow}>
-            <span style={styles.forgotLink}>Forgot password?</span>
-          </div>
+           <Link to="/forgot-password" style={styles.forgotLink}>
+           Forgot password?
+        </Link>
+      </div>
 
           {/* Submit */}
           <button type="submit" style={styles.submitBtn} disabled={loading}>

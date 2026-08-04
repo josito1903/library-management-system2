@@ -13,6 +13,7 @@ import BookDetail from "./pages/BookDetail";
 import AdminPanel from "./pages/AdminPanel";
 import BookForm from "./pages/BookForm";
 import Footer from "./components/Footer";
+import ForgotPassword from "./pages/ForgotPassword";
 
 const Layout = ({ children }) => (
   <div
@@ -119,6 +120,7 @@ const App = () => (
           </ProtectedRoute>
         }
       />
+      
 
       {/* ✅ Admin Panel — remounts fresh every visit */}
       <Route
@@ -131,6 +133,8 @@ const App = () => (
           </ProtectedRoute>
         }
       />
+
+      <Route path="/forgot-password" element={<ForgotPassword />} />
     </Routes>
   </BrowserRouter>
 );
