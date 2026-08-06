@@ -62,7 +62,13 @@ const BookDetail = () => {
   const isAdminOrLibrarian = user.role === "admin" || user.role === "librarian";
 
   return (
-    <div style={{ padding: "2rem", maxWidth: "900px", margin: "0 auto" }}>
+    <div
+  style={{
+    padding: "20px",
+    maxWidth: "1100px",
+    margin: "0 auto",
+  }}
+>
 
       {/* ── Back button ── */}
       <button
@@ -71,16 +77,27 @@ const BookDetail = () => {
           background: "none",
           border: "1px solid var(--border)",
           borderRadius: "8px",
-          padding: "0.4rem 0.9rem",
+      
           cursor: "pointer",
-          fontSize: "13px",
+        
           marginBottom: "1.5rem",
+          fontSize: "15px",
+           padding: "14px",
         }}
       >
         ← Back
       </button>
 
-      <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", gap: "2rem" }}>
+      <div
+  style={{
+    display: "grid",
+    gridTemplateColumns:
+      window.innerWidth < 768
+        ? "1fr"
+        : "260px 1fr",
+    gap: "2rem",
+  }}
+>
 
         {/* ── Left: Cover ── */}
         <div>
@@ -89,8 +106,11 @@ const BookDetail = () => {
               src={book.cover}
               alt={book.title}
               style={{
-                width: "100%",
-                aspectRatio: "2/3",
+               width: "100%",
+maxWidth: "260px",
+margin: "0 auto",
+display: "block",
+aspectRatio: "2/3",
                 objectFit: "cover",
                 borderRadius: "12px",
                 border: "1px solid var(--border)",
@@ -115,7 +135,9 @@ const BookDetail = () => {
           )}
 
           {/* ── Availability ── */}
-          <div style={{ ...card, marginTop: "1rem", textAlign: "center" }}>
+          <div style={{ ...card, marginTop: "1rem", textAlign:"center",
+width:"100%",
+boxSizing:"border-box",}}>
             <p style={{ margin: "0 0 0.5rem", fontSize: "12px", color: "var(--text-secondary)" }}>
               Availability
             </p>
@@ -194,7 +216,10 @@ const BookDetail = () => {
             <h4 style={{ margin: "0 0 1rem", fontSize: "14px", color: "var(--text-secondary)" }}>
               BOOK DETAILS
             </h4>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem 1.5rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns:
+  window.innerWidth < 768
+    ? "1fr"
+    : "1fr 1fr", gap: "0.75rem 1.5rem" }}>
               {[
                 { label: "ISBN", value: book.isbn || "—" },
                 { label: "Publisher", value: book.publisher || "—" },

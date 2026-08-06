@@ -1,21 +1,23 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://library-management-system2-tfng.onrender.com/api", // ← only this line changes
+    baseURL: "https://library-management-system2-tfng.onrender.com/api",
+    // baseURL: "http://localhost:3000/api",
     withCredentials: true,
 });
 
-api.interceptors.request.use(
-    (config) => {
-        if (config.data instanceof FormData) {
-            config.headers["Content-Type"] = "multipart/form-data";
-        }
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
 
-        return config;
-    },
-    (error) => {
-        return Promise.reject(error);
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
     }
-);
+
+    if (config.data instanceof FormData) {
+        config.headers["Content-Type"] = "multipart/form-data";
+    }
+
+    return config;
+});
 
 export default api;

@@ -39,7 +39,11 @@ const MyBorrows = () => {
       padding: "2rem",
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
-    header: { marginBottom: "1.75rem" },
+
+  header: {
+    marginBottom:"30px",
+},
+
     title: {
       fontSize: "1.5rem",
       fontWeight: 700,
@@ -48,12 +52,13 @@ const MyBorrows = () => {
       letterSpacing: "-0.02em",
     },
     subtitle: { fontSize: "13px", color: "#888", margin: 0 },
-    summaryGrid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(4, 1fr)",
-      gap: "1rem",
-      marginBottom: "1.75rem",
-    },
+
+   summaryGrid: {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
+  gap: "20px",
+  marginBottom: "30px",
+},
     summaryCard: (color, bg) => ({
       background: "#fff",
       borderRadius: "14px",
@@ -90,12 +95,14 @@ const MyBorrows = () => {
       cursor: "pointer",
       transition: "all 0.2s",
     }),
-    card: {
-      background: "#fff",
-      borderRadius: "16px",
-      boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
-      overflow: "hidden",
-    },
+   card:{
+    background:"#fff",
+    borderRadius:"16px",
+    boxShadow:"0 2px 12px rgba(0,0,0,.06)",
+    overflow:"hidden",
+    width:"100%",
+    boxSizing:"border-box",
+},
     tableHead: {
       fontSize: "11px",
       fontWeight: 600,
@@ -234,7 +241,12 @@ const MyBorrows = () => {
           Loading your borrows...
         </div>
       ) : filtered.length === 0 ? (
-        <div style={styles.card}>
+        <div
+    style={{
+        ...styles.card,
+        overflowX:"auto",
+    }}
+>
           <div style={styles.emptyState}>
             <div style={styles.emptyIcon}>📚</div>
             <p style={styles.emptyTitle}>No borrows yet</p>
@@ -246,9 +258,20 @@ const MyBorrows = () => {
             </button>
           </div>
         </div>
-      ) : (
-        <div style={styles.card}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+     ) : (
+    <div
+      style={{
+        ...styles.card,
+        overflowX: "auto",
+      }}
+    >
+      <table
+        style={{
+          width: "100%",
+          minWidth: "800px",
+          borderCollapse: "collapse",
+        }}
+      >
             <thead>
               <tr>
                 {["Book", "Borrowed On", "Due Date", "Status", "Fine"].map((h) => (

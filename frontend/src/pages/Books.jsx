@@ -45,11 +45,13 @@ const Books = () => {
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
     topRow: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      marginBottom: "1.5rem",
-    },
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: "15px",
+  marginBottom: "25px",
+},
     title: {
       fontSize: "1.5rem",
       fontWeight: 700,
@@ -63,26 +65,38 @@ const Books = () => {
       margin: "0.25rem 0 0",
     },
     addBtn: {
-      background: "linear-gradient(135deg, #534AB7, #7B6FD4)",
-      color: "#fff",
-      border: "none",
-      borderRadius: "10px",
-      padding: "0.6rem 1.25rem",
-      fontSize: "13px",
-      fontWeight: 600,
-      cursor: "pointer",
-      letterSpacing: "0.01em",
-    },
+    minWidth: "160px",
+    height: "48px",
+
+    background: "linear-gradient(135deg,#534AB7,#7B6FD4)",
+
+    color: "#fff",
+
+    border: "none",
+
+    borderRadius: "12px",
+
+    fontWeight: 600,
+
+    fontSize: "14px",
+
+    cursor: "pointer",
+
+    transition: ".25s",
+},
     searchRow: {
-      display: "flex",
-      gap: "0.75rem",
-      marginBottom: "1.25rem",
-      alignItems: "center",
-    },
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "15px",
+  marginBottom: "20px",
+  alignItems: "center",
+},
     searchWrapper: {
-      flex: 1,
-      position: "relative",
-    },
+    flex: 1,
+    position: "relative",
+    minWidth: "280px",
+},
+
     searchIcon: {
       position: "absolute",
       left: "0.9rem",
@@ -92,18 +106,18 @@ const Books = () => {
       color: "#aaa",
       pointerEvents: "none",
     },
-    searchInput: {
-      width: "100%",
-      padding: "0.7rem 1rem 0.7rem 2.5rem",
-      borderRadius: "10px",
-      border: "1.5px solid #eee",
-      fontSize: "14px",
-      background: "#fff",
-      outline: "none",
-      boxSizing: "border-box",
-      boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
-      transition: "border 0.2s",
-    },
+   searchInput: {
+    width: "100%",
+    padding: "14px 18px 14px 48px",
+    borderRadius: "12px",
+    border: "1.5px solid #eee",
+    fontSize: "15px",
+    background: "#fff",
+    outline: "none",
+    boxSizing: "border-box",
+    boxShadow: "0 2px 8px rgba(0,0,0,.05)",
+    transition: "all .25s",
+},
     categoryScroll: {
       display: "flex",
       gap: "0.5rem",
@@ -135,11 +149,16 @@ const Books = () => {
       color: "#888",
     },
     grid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-      gap: "1.25rem",
-    },
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
+  gap: "20px",
+},
     card: {
+      width:"100%",
+    display:"flex",
+    flexDirection:"column",
+    height:"100%",
+      boxSizing: "border-box",
       background: "#fff",
       borderRadius: "14px",
       overflow: "hidden",
@@ -150,7 +169,7 @@ const Books = () => {
     coverWrapper: {
       position: "relative",
       width: "100%",
-      height: "200px",
+      height:"240px",
       overflow: "hidden",
     },
     coverImg: {
@@ -210,6 +229,7 @@ const Books = () => {
       marginBottom: "0.75rem",
     },
     borrowBtn: (available) => ({
+      marginTop: "auto",
       width: "100%",
       padding: "0.55rem",
       borderRadius: "8px",
@@ -231,20 +251,23 @@ const Books = () => {
     },
     emptyIcon: { fontSize: "3rem", marginBottom: "1rem" },
     emptyText: { fontSize: "14px" },
+
     loadingGrid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-      gap: "1.25rem",
-    },
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))",
+  gap: "20px",
+},
+
     skeletonCard: {
       background: "#fff",
       borderRadius: "14px",
       overflow: "hidden",
       boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
     },
+
     skeletonCover: {
       width: "100%",
-      height: "200px",
+      height:"240px",
       background: "linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%)",
       backgroundSize: "200% 100%",
     },

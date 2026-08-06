@@ -58,18 +58,22 @@ const Notifications = () => {
 
   // ── Styles ──
   const styles = {
-    page: {
-      minHeight: "100vh",
-      background: "#f5f7fa",
-      padding: "2rem",
+
+      page: {
+  minHeight: "100vh",
+  background: "#f5f7fa",
+  padding: "20px",
+     
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
-    topRow: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-start",
-      marginBottom: "1.75rem",
-    },
+topRow: {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "flex-start",
+  flexWrap: "wrap",
+  gap: "15px",
+  marginBottom: "30px",
+},
     title: {
       fontSize: "1.5rem",
       fontWeight: 700,
@@ -80,6 +84,8 @@ const Notifications = () => {
       alignItems: "center",
       gap: "0.6rem",
     },
+
+    
     unreadBadge: {
       background: "#E24B4A",
       color: "#fff",
@@ -103,11 +109,13 @@ const Notifications = () => {
       transition: "border 0.2s",
     },
     filterRow: {
-      display: "flex",
-      gap: "0.5rem",
-      marginBottom: "1.5rem",
-    },
-    filterBtn: (active) => ({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "10px",
+  marginBottom: "25px",
+},
+
+        filterBtn: (active) => ({
       padding: "0.4rem 1rem",
       borderRadius: "20px",
       border: active ? "none" : "1.5px solid #eee",
@@ -120,7 +128,10 @@ const Notifications = () => {
     }),
     list: { display: "flex", flexDirection: "column", gap: "0.75rem" },
     notifCard: (isRead) => ({
-      background: "#fff",
+      width: "100%",
+  boxSizing: "border-box",
+  background: "#fff",
+    
       borderRadius: "14px",
       padding: "1.1rem 1.25rem",
       boxShadow: isRead
@@ -146,12 +157,15 @@ const Notifications = () => {
       flexShrink: 0,
     }),
     notifContent: { flex: 1 },
+
+
     notifHeader: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-start",
-      marginBottom: "0.2rem",
-    },
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "flex-start",
+  flexWrap: "wrap",
+  gap: "10px",
+},
     notifTitle: (isRead) => ({
       fontSize: "14px",
       fontWeight: isRead ? 500 : 700,

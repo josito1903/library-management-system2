@@ -118,15 +118,17 @@ const handleSave = async () => {
 
   // ── Styles ──
   const styles = {
-    page: {
-      minHeight: "100vh",
-      background: "#f5f7fa",
-      padding: "2rem",
-      fontFamily: "'Inter', 'Segoe UI', sans-serif",
+      page:{
+    minHeight:"100vh",
+    background:"#f5f7fa",
+    padding:"20px",
+    fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
+
     header: {
       marginBottom: "2rem",
     },
+
     headerTitle: {
       fontSize: "1.5rem",
       fontWeight: 700,
@@ -139,13 +141,20 @@ const handleSave = async () => {
       color: "#888",
       margin: 0,
     },
+
     layout: {
-      display: "grid",
-      gridTemplateColumns: "280px 1fr",
-      gap: "1.5rem",
-      maxWidth: "900px",
-    },
+  display: "grid",
+  gridTemplateColumns:
+    window.innerWidth < 768
+      ? "1fr"
+      : "320px 1fr",
+  gap: "25px",
+  maxWidth: "1200px",
+  margin: "0 auto",
+},
     card: {
+      width:"100%",
+      boxSizing:"border-box",
       background: "#fff",
       borderRadius: "16px",
       padding: "1.75rem",
@@ -162,8 +171,8 @@ const handleSave = async () => {
       marginBottom: "1.25rem",
     },
     avatar: {
-      width: "120px",
-      height: "120px",
+      width:"110px",
+      height:"110px",
       borderRadius: "50%",
       objectFit: "cover",
       border: "4px solid #f0f0f0",
@@ -239,11 +248,13 @@ const handleSave = async () => {
       textTransform: "uppercase",
       margin: "0 0 1.25rem",
     },
-    formGrid: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: "1rem",
-    },
+
+   formGrid: {
+    display:"grid",
+    gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",
+    gap:"20px",
+},
+
     formGroupFull: { marginBottom: "1.1rem" },
     formGroup: { marginBottom: "1.1rem" },
     label: {

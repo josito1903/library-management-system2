@@ -1,142 +1,74 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Navbar from "./components/Navbar";
+
 import ProtectedRoute from "./components/ProtectedRoute";
-import Register from "./pages/Register";
+import Layout from "./components/Layout";
+
 import Login from "./pages/Login";
-import Profile from "./pages/Profile";
-import Dashboard from "./pages/Dashboard";
-import Books from "./pages/Books";
-import MyBorrows from "./pages/MyBorrows";
-import Notifications from "./pages/Notifications";
-import BookDetail from "./pages/BookDetail";
-import AdminPanel from "./pages/AdminPanel";
-import BookForm from "./pages/BookForm";
-import Footer from "./components/Footer";
+import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 
-const Layout = ({ children }) => (
-  <div
-    style={{
-      display: "flex",
-      flexDirection: "column",
-      minHeight: "100vh",
-    }}
-  >
-    <Navbar />
+import Dashboard from "./pages/Dashboard";
+import Books from "./pages/Books";
+import BookDetail from "./pages/BookDetail";
+import BookForm from "./pages/BookForm";
+import MyBorrows from "./pages/MyBorrows";
+import Notifications from "./pages/Notifications";
+import Profile from "./pages/Profile";
 
-    <main style={{ flex: 1 }}>
-      {children}
-    </main>
+import AdminPanel from "./pages/AdminPanel";
+import AdminUsers from "./pages/AdminUsers";
+import AdminBooks from "./pages/AdminBooks";
+import AdminBorrows from "./pages/AdminBorrows";
 
-    <Footer />
-  </div>
-);
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
 
-const App = () => (
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<Navigate to="/login" />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Navigate to="/login" />} />
 
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <Dashboard />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/books"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <Books />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/books/:id"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <BookDetail />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/books/add"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <BookForm />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/books/edit/:id"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <BookForm />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/my-borrows"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <MyBorrows />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/notifications"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <Notifications />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <Profile />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-      
+        <Route path="/login" element={<Login />} />
 
-      {/* ✅ Admin Panel — remounts fresh every visit */}
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute>
-            <Layout>
-              <AdminPanel key={Date.now()} />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
+        <Route path="/register" element={<Register />} />
 
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-    </Routes>
-  </BrowserRouter>
-);
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+
+        <Route
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/dashboard" element={<Dashboard />} />
+
+          <Route path="/books" element={<Books />} />
+
+          <Route path="/books/:id" element={<BookDetail />} />
+
+          <Route path="/books/add" element={<BookForm />} />
+
+          <Route path="/books/edit/:id" element={<BookForm />} />
+
+          <Route path="/my-borrows" element={<MyBorrows />} />
+
+          <Route path="/notifications" element={<Notifications />} />
+
+          <Route path="/profile" element={<Profile />} />
+
+          <Route path="/admin" element={<AdminPanel />} />
+
+          <Route path="/admin/users" element={<AdminUsers />} />
+
+          <Route path="/admin/books" element={<AdminBooks />} />
+
+          <Route path="/admin/borrows" element={<AdminBorrows />} />
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 export default App;

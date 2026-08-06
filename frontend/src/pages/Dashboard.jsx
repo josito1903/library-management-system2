@@ -49,27 +49,29 @@ const Dashboard = () => {
   // ── Styles ──
   const styles = {
     page: {
-      minHeight: "100vh",
-      background: "#f5f7fa",
-      padding: "2rem",
+  minHeight: "100vh",
+  background: "#f5f7fa",
+  padding: "20px",
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
+
     welcomeCard: {
-      background: "linear-gradient(135deg, #534AB7 0%, #7B6FD4 100%)",
-      borderRadius: "16px",
-      padding: "2rem 2.25rem",
-      color: "#fff",
-      marginBottom: "2rem",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-    },
-    welcomeName: {
-      fontSize: "1.6rem",
-      fontWeight: 700,
-      margin: "0 0 0.25rem",
-      letterSpacing: "-0.02em",
-    },
+      flexWrap: "wrap",
+gap: "20px",
+  background: "linear-gradient(135deg,#534AB7,#7B6FD4)",
+  borderRadius: "16px",
+  padding: "25px",
+  color: "#fff",
+  marginBottom: "30px",
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  
+},
+   welcomeName: {
+  fontSize: "clamp(24px,5vw,32px)",
+  fontWeight: 700,
+},
     welcomeSub: {
       fontSize: "13px",
       opacity: 0.85,
@@ -91,12 +93,12 @@ const Dashboard = () => {
       textTransform: "uppercase",
       margin: "0 0 1rem",
     },
-    statsGrid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(3, 1fr)",
-      gap: "1rem",
-      marginBottom: "2rem",
-    },
+   statsGrid: {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+  gap: "1rem",
+  marginBottom: "2rem",
+},
     statCard: (color, bg) => ({
       background: "#fff",
       borderRadius: "14px",
@@ -161,11 +163,12 @@ const Dashboard = () => {
       display: "inline-block",
     }),
     quickActions: {
-      display: "grid",
-      gridTemplateColumns: "repeat(4, 1fr)",
-      gap: "1rem",
-      marginBottom: "2rem",
-    },
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+  gap: "1rem",
+  marginBottom: "2rem",
+
+},
     actionBtn: (color, bg) => ({
       background: "#fff",
       border: "1px solid #f0f0f0",
@@ -257,13 +260,26 @@ const Dashboard = () => {
 
       {/* ── Recent Borrows ── */}
       <p style={styles.sectionTitle}>Recent Borrows</p>
-      <div style={styles.card}>
+
+      <div
+  style={{
+    ...styles.card,
+    overflowX: "auto",
+  }}
+>
+
         {loading ? (
           <p style={styles.emptyText}>Loading...</p>
         ) : borrows.length === 0 ? (
           <p style={styles.emptyText}>No borrow history yet.</p>
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+       <table
+  style={{
+    width:"100%",
+    minWidth:"750px",
+    borderCollapse:"collapse",
+  }}
+>
             <thead>
               <tr>
                 {["Book", "Borrowed", "Due Date", "Status", "Fine"].map((h) => (

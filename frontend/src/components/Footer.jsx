@@ -192,7 +192,7 @@ const Footer = () => {
             >
               <span style={{ fontSize: "14px" }}>📞</span>
               <span style={{ fontSize: "12px", color: "#888" }}>
-                +91 9676786754
+                +91 87932789/+245 955491912
               </span>
             </div>
             <div
@@ -200,7 +200,7 @@ const Footer = () => {
             >
               <span style={{ fontSize: "14px" }}>✉️</span>
               <span style={{ fontSize: "12px", color: "#888" }}>
-                library@rodeoinstitution.edu
+                jositomendes1@gmail.com
               </span>
             </div>
             <div

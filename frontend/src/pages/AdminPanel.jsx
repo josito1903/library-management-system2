@@ -140,12 +140,15 @@ const AdminPanel = () => {
       padding: "2rem",
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     },
-    headerRow: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-start",
-      marginBottom: "1.75rem",
-    },
+      headerRow: {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "flex-start",
+  flexWrap: "wrap",
+  gap: "15px",
+  marginBottom: "1.75rem",
+},
+    
     title: {
       fontSize: "1.5rem",
       fontWeight: 700,
@@ -183,11 +186,12 @@ const AdminPanel = () => {
       transition: "all 0.2s",
     }),
     statsGrid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(3, 1fr)",
-      gap: "1rem",
-      marginBottom: "2rem",
-    },
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+  gap: "1rem",
+  marginBottom: "2rem",
+},
+    
     statCard: (color) => ({
       background: "#fff",
       borderRadius: "14px",
@@ -429,8 +433,19 @@ const AdminPanel = () => {
               + Add Book
             </button>
           </div>
-          <div style={styles.card}>
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <div
+  style={{
+    ...styles.card,
+    overflowX: "auto",
+  }}
+>
+    <table
+      style={{
+        width: "100%",
+        minWidth: "900px",
+        borderCollapse: "collapse",
+      }}
+    >
               <thead>
                 <tr>
                   {["Cover", "Title", "Author", "ISBN", "Category", "Copies", "Actions"].map((h) => (
@@ -504,8 +519,19 @@ const AdminPanel = () => {
               </button>
             ))}
           </div>
-          <div style={styles.card}>
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <div
+  style={{
+    ...styles.card,
+    overflowX: "auto",
+  }}
+>
+    <table
+      style={{
+        width: "100%",
+        minWidth: "900px",
+        borderCollapse: "collapse",
+      }}
+    >
               <thead>
                 <tr>
                   {["Member", "Book", "Borrowed", "Due", "Status", "Fine", "Actions"].map((h) => (
@@ -586,8 +612,21 @@ const AdminPanel = () => {
             </p>
           </div>
 
-          <div style={styles.card}>
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <div
+  style={{
+    ...styles.card,
+    overflowX: "auto",
+  }}
+>
+    <table
+      style={{
+        width: "100%",
+        minWidth: "900px",
+        borderCollapse: "collapse",
+      }}
+    >
+
+          
               <thead>
                 <tr>
                   {["Member", "Email", "Phone", "Membership", "Role", "Joined"].map((h) => (
